@@ -2083,7 +2083,8 @@ def run(argv=sys.argv):  # pragma: no cover
                 sys.stderr.write("file " + directory + " does not exist!\n")
                 sys.exit(1)
 
-        if not args.recursive:
+        # '-' (stdin) and plain files are used as given, even with --recursive
+        if directory == '-' or os.path.isfile(directory):
             filenames = [directory]
         else:
             if args.fortran:
